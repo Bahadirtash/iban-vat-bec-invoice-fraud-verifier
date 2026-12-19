@@ -1,0 +1,35 @@
+{
+  "title": "IBAN, Leitweg-ID & BEC Invoice Fraud Verifier Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "iban": {
+      "title": "Proforma Invoice IBAN",
+      "type": "string",
+      "description": "International IBAN to validate with ISO-13616 Mod-97-10.",
+      "editor": "textfield",
+      "default": "DE89370400440532013000"
+    },
+    "senderDomain": {
+      "title": "Invoice Sender Email Domain",
+      "type": "string",
+      "description": "Domain from which the invoice email arrived (checked for BEC typosquatting / Punycode).",
+      "editor": "textfield",
+      "default": "siemens.com"
+    },
+    "trustedSupplierDomain": {
+      "title": "Trusted Master Supplier Domain",
+      "type": "string",
+      "description": "Known official domain of the supplier in your ERP.",
+      "editor": "textfield",
+      "default": "siemens.com"
+    },
+    "leitwegId": {
+      "title": "German XRechnung Leitweg-ID (Optional)",
+      "type": "string",
+      "description": "Optional German B2G buyer reference Leitweg-ID.",
+      "editor": "textfield",
+      "default": "991-12345-67"
+    }
+  }
+}

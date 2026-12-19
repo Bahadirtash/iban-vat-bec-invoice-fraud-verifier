@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "iban": { "type": "string", "description": "Normalized IBAN" },
+      "ibanCountry": { "type": "string", "description": "ISO country prefix" },
+      "ibanMod97Valid": { "type": "boolean", "description": "ISO-13616 Mod-97 mathematical validity" },
+      "senderDomain": { "type": "string", "description": "Invoice sender domain" },
+      "trustedSupplierDomain": { "type": "string", "description": "Trusted supplier ERP domain" },
+      "becLookalikeDetected": { "type": "boolean", "description": "Typosquatting / Punycode BEC fraud flag" },
+      "leitwegIdValid": { "type": "boolean", "description": "German XRechnung Leitweg-ID syntax valid" },
+      "wireTransferVerdict": { "type": "string", "description": "Final payment gate verdict" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Wire-Transfer Fraud Gate Verdict",
+      "transformation": {
+        "fields": ["wireTransferVerdict", "iban", "ibanCountry", "ibanMod97Valid", "senderDomain", "trustedSupplierDomain", "becLookalikeDetected", "leitwegIdValid"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "iban-vat-bec-invoice-fraud-verifier",
+  "title": "IBAN Mod-97, XRechnung Leitweg-ID & BEC Wire-Fraud Verifier (Rust)",
+  "description": "100% Pure Rust accounting & ERP automation guard verifying ISO-13616 Mod-97 IBANs, German B2G Leitweg-IDs, and BEC typosquatting supplier domains before wire transfers.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "IBAN & BEC Wire-Fraud Verification Dataset",
+    "properties": {
+      "verifications": { "type": "string", "title": "Invoice Fraud Verifications", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+    }
+  }
+}
