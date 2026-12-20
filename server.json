@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bahatechsoftware.omni/iban-vat-bec-invoice-fraud-verifier",
+  "title": "SEPA IBAN Mod-97 & BEC Invoice Fraud Verifier",
+  "description": "100% Rust ISO-13616 IBAN Mod-97, XRechnung & BEC wire-fraud verifier MCP server.",
+  "repository": {
+    "url": "https://github.com/Bahadirtash/iban-vat-bec-invoice-fraud-verifier",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/bahatech/iban-vat-bec-invoice-fraud-verifier",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bahatech--iban-vat-bec-invoice-fraud-verifier.apify.actor/mcp"
+    }
+  ]
+}

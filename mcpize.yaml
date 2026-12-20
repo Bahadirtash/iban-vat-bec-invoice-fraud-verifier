@@ -1,0 +1,18 @@
+version: 1
+name: iban-vat-bec-invoice-fraud-verifier
+description: "100% Rust IBAN Mod-97, XRechnung and BEC invoice wire-fraud verifier."
+runtime: container
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: /usr/local/bin/actor-bin
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xaDeB173949D1a810C77f4DF1647BdF011eb010de"
+  asset: usdc
+  tools:
+    - name: verify_wire_transfer_invoice
+      price: "0.02"
+      description: "Verify invoice IBAN, VAT and sender domain for BEC fraud"
