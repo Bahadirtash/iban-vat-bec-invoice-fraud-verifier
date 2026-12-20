@@ -1,5 +1,7 @@
 # 🦀 IBAN Mod-97, XRechnung Leitweg-ID & BEC Wire-Fraud Verifier (`100% Rust`)
 
+[![Bahadirtash/iban-vat-bec-invoice-fraud-verifier MCP server](https://glama.ai/mcp/servers/Bahadirtash/iban-vat-bec-invoice-fraud-verifier/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/iban-vat-bec-invoice-fraud-verifier)
+
 Bank-grade **100% Pure Rust** ISO-13616 **IBAN Mod-97**, EU VAT / German **XRechnung `Leitweg-ID`** validator, and **Business Email Compromise (BEC) Wire-Fraud Detector** + **Standby MCP Server (`/mcp`)**.
 
 ## Stop Forged Supplier Bank Changes Before Wire Execution
@@ -28,3 +30,9 @@ Designed to sit inside **n8n, Make.com, Zapier, SAP/DATEV/ERP accounts-payable p
 
 ## Full PDF Tamper Forensics & Sealed Supplier Vault
 For offline PDF `/ModDate` & incremental-save tamper forensics (`KasaKalkan`), visit **[omni.bahatechsoftware.com/kasakalkan-iban-pdf-forensics.html](https://omni.bahatechsoftware.com/kasakalkan-iban-pdf-forensics.html)**.
+
+---
+
+## Inspect & Test Online (Glama MCP Directory)
+
+Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/iban-vat-bec-invoice-fraud-verifier) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
