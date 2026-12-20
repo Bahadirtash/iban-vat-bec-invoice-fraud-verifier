@@ -62,3 +62,17 @@ For offline PDF `/ModDate` & incremental-save tamper forensics (`KasaKalkan`), v
 ## Inspect & Test Online (Glama MCP Directory)
 
 Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/iban-vat-bec-invoice-fraud-verifier) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
+
+<!-- BAHATECH-ECOSYSTEM-START -->
+
+## Official Packages, Extensions & Pro License
+
+- **crates.io (100% Pure Rust CLI):** `cargo install iban-vat-bec-invoice-fraud-verifier` — [https://crates.io/crates/iban-vat-bec-invoice-fraud-verifier](https://crates.io/crates/iban-vat-bec-invoice-fraud-verifier)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/iban-vat-bec-invoice-fraud-verifier](https://glama.ai/mcp/servers/@Bahadirtash/iban-vat-bec-invoice-fraud-verifier)
+- **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/kasakalkan-iban-wire-fraud-gua/](https://addons.mozilla.org/en-US/firefox/addon/kasakalkan-iban-wire-fraud-gua/)
+- **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/extension/bahatech/kasakalkan-iban-bec](https://open-vsx.org/extension/bahatech/kasakalkan-iban-bec)
+- **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
+- **Interactive Compliance Guide:** [https://omni.bahatechsoftware.com/guides/sepa-iban-mod97-bec-wire-fraud-prevention.html](https://omni.bahatechsoftware.com/guides/sepa-iban-mod97-bec-wire-fraud-prevention.html)
+- **Instant Pro / Master Pass License (Polar.sh — Card / Apple Pay / Google Pay):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_61JWAghFbu4Do1uI6s8JU2cqsK2lt2JshgEVS23QU0S) • [All 15 Suites Storefront](https://omni.bahatechsoftware.com)
+
+<!-- BAHATECH-ECOSYSTEM-END -->
