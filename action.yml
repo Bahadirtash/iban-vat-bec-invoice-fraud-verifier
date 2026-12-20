@@ -1,0 +1,58 @@
+name: "BahaTech SEPA IBAN Mod-97 & BEC Invoice Verifier"
+description: "Verify SEPA IBAN Mod-97 checksums, Leitweg-ID, and BEC domain-spoofing fraud risks in 100% pure Rust."
+author: "BahaTech Software LLC"
+branding:
+  icon: "shield"
+  color: "orange"
+inputs:
+  iban:
+    description: "Supplier IBAN to validate (ISO-13616 Mod-97)"
+    required: true
+    default: "DE89370400440532013000"
+  sender_domain:
+    description: "Email sender domain from the invoice"
+    required: false
+    default: ""
+  trusted_supplier_domain:
+    description: "Known trusted domain of the supplier"
+    required: false
+    default: ""
+  leitweg_id:
+    description: "Optional German B2G XRechnung Leitweg-ID"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Build & Run Rust IBAN/BEC Verifier
+      shell: bash
+      env:
+        IBAN_VAL: ${{ inputs.iban }}
+        SENDER_DOM: ${{ inputs.sender_domain }}
+        TRUSTED_DOM: ${{ inputs.trusted_supplier_domain }}
+        LEITWEG_ID: ${{ inputs.leitweg_id }}
+        PORT: "18084"
+      run: |
+        set -euo pipefail
+        cargo build --release --manifest-path "${{ github.action_path }}/Cargo.toml"
+        BIN="${{ github.action_path }}/target/release/iban-vat-bec-invoice-fraud-verifier"
+        "${BIN}" >/tmp/bt_action.log 2>&1 &
+        PID=$!
+        trap 'kill "$PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 30); do
+          if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then break; fi
+          sleep 0.2
+        done
+        PAYLOAD=$(jq -n --arg iban "$IBAN_VAL" --arg sd "$SENDER_DOM" --arg td "$TRUSTED_DOM" --arg lw "$LEITWEG_ID" \
+          '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"verify_wire_transfer_invoice",arguments:{iban:$iban,senderDomain:$sd,trustedSupplierDomain:$td,leitwegId:$lw}}}')
+        RES=$(curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "http://127.0.0.1:${PORT}/mcp")
+        echo "$RES"
+        {
+          echo "## BahaTech SEPA IBAN Mod-97 & BEC Fraud Verification"
+          echo '```json'
+          echo "$RES" | jq -r '.result.content[0].text // .'
+          echo '```'
+          echo ""
+          echo "---"
+          echo "🚀 **Enterprise Upgrade:** [KasaKalkan Offline PDF Tamper Forensics ($149 Lifetime)](https://omni.bahatechsoftware.com/kasakalkan-iban-pdf-forensics.html) | [Apify Cloud API](https://apify.com/bahatech/iban-vat-bec-invoice-fraud-verifier) | [x402 Base USDC API](https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app)"
+        } >> "$GITHUB_STEP_SUMMARY"
