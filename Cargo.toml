@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2021"
 description = "100% Pure Rust Bulk ISO-13616 Mod-97 IBAN, German XRechnung Leitweg-ID, GS1 GTIN & BEC Lookalike Wire-Fraud Verifier (Apify Actor & MCP Server)"
 license = "MIT"
+repository = "https://github.com/Bahadirtash/iban-vat-bec-invoice-fraud-verifier"
+homepage = "https://omni.bahatechsoftware.com/kasakalkan-iban-pdf-forensics.html"
+readme = "README.md"
+categories = ["command-line-utilities", "development-tools"]
+keywords = ["iban", "sepa", "xrechnung", "fraud", "mcp"]
+
+[workspace]
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
