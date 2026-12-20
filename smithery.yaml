@@ -1,0 +1,8 @@
+# Smithery.ai remote MCP configuration for iban-vat-bec-invoice-fraud-verifier
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties: {}
+# Remote Streamable HTTP endpoint: https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp
+# Description: 100% Rust ISO-13616 SEPA IBAN Mod-97 & BEC lookalike wire-fraud verifier
